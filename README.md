@@ -1,3 +1,5 @@
+<img width="489" height="28" alt="Live Feed Hub" src="https://github.com/user-attachments/assets/36c5dc76-bfd1-477a-b825-f15eb0c6c5c1" />
+<img width="963" height="880" alt="KruxOps_RGB_Booster" src="https://github.com/user-attachments/assets/833cef64-b5aa-40e7-9e8b-9ebf2c54a68a" />
 # KruxOps AI RGB Suite — Ghost-Safe Edition (v25.0)
 
 An anti-cheat safe Windows 10/11 gaming optimizer, live hardware telemetry monitor, and zero-overhead background resource manager built with PowerShell and Windows Forms.
