@@ -31,9 +31,16 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; & ".\KruxOps_UI.ps1"
 
 **Or use this auto-locate command** (automatically finds `KruxOps_UI.ps1` anywhere inside your Windows user folder and launches it):
 ```powershell
+
 Set-ExecutionPolicy Bypass -Scope Process -Force
-script = Get-ChildItem -Path "env:USERPROFILE" -Filter "KruxOps_UI.ps1" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-if (\(script) { &\)script.FullName } else { Write-Host "KruxOps_UI.ps1 not found!" -ForegroundColor Red }
+$found = Get-ChildItem -Path "C:\Users\skyla" -Filter "KruxOps_UI.ps1" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.DirectoryName -ne "C:\Users\skyla\KruxOps_Booster" } | Select-Object -First 1
+if ($found) {
+    New-Item -ItemType Directory -Force -Path "C:\Users\skyla\KruxOps_Booster" | Out-Null
+    Copy-Item "$($found.DirectoryName)\*" -Destination "C:\Users\skyla\KruxOps_Booster" -Force
+    Write-Host "Restored files from: $($found.DirectoryName)" -ForegroundColor Green
+}
+& "C:\Users\skyla\KruxOps_Booster\KruxOps_UI.ps1"
+
 ```
 
 ---
